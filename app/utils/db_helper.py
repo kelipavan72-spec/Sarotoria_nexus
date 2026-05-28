@@ -17,6 +17,11 @@ if Config.USE_SUPABASE:
 
 def get_sqlite_conn():
     """Returns a thread-safe connection to the SQLite database."""
+    # Dynamically create parent directory if it doesn't exist (prevents crashes on Render Free tier)
+    db_dir = os.path.dirname(Config.DB_PATH)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
+        
     conn = sqlite3.connect(Config.DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
