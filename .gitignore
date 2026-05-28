@@ -121,3 +121,6 @@ app/static/qr/*
 # Preserve the folders themselves, not the files inside them
 !app/static/uploads/.gitkeep
 !app/static/qr/.gitkeep
+
+# Ignore process history files
+rocess.txt
